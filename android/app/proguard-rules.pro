@@ -22,3 +22,7 @@
 -keep class kotlin.** { *; }
 -keep class kotlinx.** { *; }
 -dontwarn kotlin.**
+
+# Play Core (Flutter deferred components — not used but referenced by Flutter engine)
+-dontwarn com.google.android.play.core.**
+-keep class com.google.android.play.core.** { *; }
