@@ -1,7 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val keyPropsFile = rootProject.file("key.properties")
+val keyProps = Properties()
+if (keyPropsFile.exists()) keyProps.load(keyPropsFile.inputStream())
 
 android {
     namespace = "com.forgelinelabs.receiptforge"
@@ -22,9 +28,21 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            keyAlias      = keyProps["keyAlias"]      as String? ?: ""
+            keyPassword   = keyProps["keyPassword"]   as String? ?: ""
+            storeFile     = file(keyProps["storeFile"] as String)
+            storePassword = keyProps["storePassword"] as String? ?: ""
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keyPropsFile.exists())
+                signingConfigs.getByName("release")
+            else
+                signingConfigs.getByName("debug")
             isMinifyEnabled   = true
             isShrinkResources = true
             proguardFiles(
