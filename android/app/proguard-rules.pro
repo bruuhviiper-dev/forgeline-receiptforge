@@ -11,9 +11,16 @@
 -keep class androidx.camera.** { *; }
 -dontwarn androidx.camera.**
 
-# Window Sidecar (deprecated API referenced by camerax/window manager deps)
+# Window extensions/sidecar (deprecated APIs referenced by camerax/window manager deps)
 -dontwarn androidx.window.sidecar.**
 -keep class androidx.window.sidecar.** { *; }
+-dontwarn androidx.window.extensions.WindowExtensions
+-dontwarn androidx.window.extensions.WindowExtensionsProvider
+-dontwarn androidx.window.extensions.area.ExtensionWindowAreaPresentation
+-dontwarn androidx.window.extensions.layout.DisplayFeature
+-dontwarn androidx.window.extensions.layout.FoldingFeature
+-dontwarn androidx.window.extensions.layout.WindowLayoutComponent
+-dontwarn androidx.window.extensions.layout.WindowLayoutInfo
 
 # In-App Purchase
 -keep class com.android.billingclient.** { *; }
