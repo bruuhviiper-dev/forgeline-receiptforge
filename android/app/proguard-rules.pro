@@ -11,6 +11,10 @@
 -keep class androidx.camera.** { *; }
 -dontwarn androidx.camera.**
 
+# Window Sidecar (deprecated API referenced by camerax/window manager deps)
+-dontwarn androidx.window.sidecar.**
+-keep class androidx.window.sidecar.** { *; }
+
 # In-App Purchase
 -keep class com.android.billingclient.** { *; }
 
