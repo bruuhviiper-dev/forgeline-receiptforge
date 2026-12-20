@@ -76,11 +76,11 @@ class _ReceiptDetailScreenState extends State<ReceiptDetailScreen> {
                   decoration: const InputDecoration(hintText: 'Merchant name'),
                 ),
                 const SizedBox(height: 16),
-                _Label('Amount (USD)'),
+                _Label('Amount (${_receipt.currency})'),
                 TextField(
                   controller: _amountCtrl,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: const InputDecoration(prefixText: '\$ ', hintText: '0.00'),
+                  decoration: InputDecoration(prefixText: '${_receipt.currency} ', hintText: '0.00'),
                 ),
                 const SizedBox(height: 16),
                 _Label('Date'),

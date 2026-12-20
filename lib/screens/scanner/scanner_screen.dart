@@ -78,10 +78,22 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
+  String _detectCurrency(String text) {
+    if (text.contains('€')) return 'EUR';
+    if (text.contains('£')) return 'GBP';
+    if (text.contains('¥') || text.contains('JPY') || text.contains('円')) return 'JPY';
+    if (text.contains('₹') || text.contains('INR')) return 'INR';
+    if (text.contains('R\$') || text.contains('BRL')) return 'BRL';
+    if (text.contains('CAD') || text.contains('C\$')) return 'CAD';
+    if (text.contains('AUD') || text.contains('A\$')) return 'AUD';
+    return 'USD';
+  }
+
   Map<String, dynamic> _extractReceiptData(String text) {
     double amount = 0.0;
     String merchant = 'Unknown Merchant';
     DateTime date = DateTime.now();
+    final currency = _detectCurrency(text);
 
     // Try to extract total amount (look for TOTAL, AMOUNT DUE patterns)
     final amountRe = RegExp(r'(?:TOTAL|AMOUNT\s*DUE|GRAND\s*TOTAL|SUBTOTAL)[^\d]*(\d+[.,]\d{2})', caseSensitive: false);
@@ -89,8 +101,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
     if (amountMatch != null) {
       amount = double.tryParse(amountMatch.group(1)!.replaceAll(',', '.')) ?? 0.0;
     } else {
-      // Fallback: largest dollar amount
-      final moneyRe = RegExp(r'\$?\s*(\d{1,4}[.,]\d{2})');
+      // Fallback: largest monetary amount
+      final moneyRe = RegExp(r'[\$€£¥₹]?\s*(\d{1,4}[.,]\d{2})');
       double max = 0;
       for (final m in moneyRe.allMatches(text)) {
         final v = double.tryParse(m.group(1)!.replaceAll(',', '.')) ?? 0;
@@ -115,7 +127,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
       } catch (_) {}
     }
 
-    return {'merchant': merchant, 'amount': amount, 'date': date};
+    return {'merchant': merchant, 'amount': amount, 'date': date, 'currency': currency};
   }
 
   Future<void> _saveAndNavigate(String imagePath, Map<String, dynamic> data) async {
@@ -129,7 +141,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
       id: const Uuid().v4(),
       merchant: data['merchant'] as String,
       amount: data['amount'] as double,
-      currency: 'USD',
+      currency: data['currency'] as String,
       date: data['date'] as DateTime,
       category: 'Other',
       imagePath: dest,
