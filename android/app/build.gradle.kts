@@ -67,9 +67,6 @@ flutter {
     source = "../.."
 }
 
-// Redirect build output to E: to avoid filling C: drive
-layout.buildDirectory.set(file("E:/forgeline-builds/receiptforge"))
-
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
